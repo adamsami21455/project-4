@@ -52,8 +52,8 @@ def pc_build_create(request):
             pc_build.save()
             return redirect('/builds')
         
-        form = PCBuildForm()
-        return render(request, 'pc_build_form.html', {'form':form})
+    form = PCBuildForm()
+    return render(request, 'pc_build_form.html', {'form':form})
     
 @login_required
 def pc_build_update(request, id):
