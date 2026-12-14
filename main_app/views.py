@@ -54,3 +54,15 @@ def pc_build_create(request):
         
         form = PCBuildForm()
         return render(request, 'pc_build_form.html', {'form':form})
+    
+@login_required
+def pc_build_update(request, id):
+    pc_build = PCBuild.objects.get(id=id, user=request.user)
+    
+    if request.method =='POST':
+        form = PCBuildForm(request.POST, instance=pc_build)
+        if form.is_valid():
+            pc_build = form.save()
+            return redirect('/builds')
+    form = PCBuildForm(instance=pc_build)
+    return render(request, 'pc_build_form.html',{'form':form})
