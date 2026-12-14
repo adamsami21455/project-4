@@ -36,3 +36,21 @@ def dashboard(request):
 def pc_build_list(request):
     pc_builds = PCBuild.objects.filter(user=request.user)
     return render(request, "pc_build_list.html", {"pc_builds": pc_builds})
+
+@login_required
+def pc_build_details(request,id):
+    pc_build = PCBuild.objects.get(id=id, user=request.user)
+    return render(request, 'pc_build_details.html', {'pc_build': pc_build})
+
+@login_required
+def pc_build_create(request):
+    if request.method == 'POST':
+        form = PCBuildForm(request.POST)
+        if form.is_valid():
+            pc_build = form.save(commit=False)
+            pc_build.user = request.user
+            pc_build.save()
+            return redirect('/builds')
+        
+        form = PCBuildForm()
+        return render(request, 'pc_build_form.html', {'form':form})
