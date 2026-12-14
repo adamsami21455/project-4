@@ -6,4 +6,11 @@ urlpatterns = [
     path('', views.home, name='home'),
     path('signup/', views.signup),
     path('dashboard/', views.dashboard),
+    path('builds', views.pc_build_list, name='pc_build_list'),
+    path('builds/create/', views.pc_build_create, name='pc_build_create'),
+    path('builds/<int:id>/', views.pc_build_details, name='pc_build_details'),
+    path('builds/<int:id>/edit/', views.pc_build_update, name='pc_build_update'),
+    path('builds/<int:id>/delete/', views.pc_build_delete, name='pc_build_delete'),
 ]
+
+
