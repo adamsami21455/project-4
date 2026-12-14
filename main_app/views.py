@@ -66,3 +66,9 @@ def pc_build_update(request, id):
             return redirect('/builds')
     form = PCBuildForm(instance=pc_build)
     return render(request, 'pc_build_form.html',{'form':form})
+
+@login_required
+def pc_build_delete(request,id):
+    pc_build = PCBuild.objects.get(id=id, user =request.user)
+    pc_build.delete()
+    return redirect('/builds')
