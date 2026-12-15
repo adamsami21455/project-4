@@ -94,6 +94,17 @@ def component_create(request):
 def component_list(request):
     components = Component.objects.all()
 
+    category = request.GET.get('category')
+    search = request.GET.get('search')
+
+    if category:
+        components = components.filter(category=category)
+
+    if search:
+        components = components.filter(name__icontains=search)
+
     return render(request, 'component_list.html', {
-        'components': components
+        'components': components,
+        'category': category,
+        'search': search
     })
