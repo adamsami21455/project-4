@@ -13,6 +13,9 @@
             <a href="/">Homepage</a>
             {% if user.is_authenticated%}
                 <a href="/dashboard">Dashboard</a>
+                <a href="/builds">PC Builds</a>
+                <a href="/builds/create">Create Build</a>
+
                 <form action="/auth/logout/" method="post">
                     {% csrf_token %}
                     <button>Logout</button>
