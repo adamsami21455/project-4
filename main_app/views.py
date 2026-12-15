@@ -122,3 +122,13 @@ def component_select(request, id):
         'pc_build': pc_build,
         'components': components
     })
+    
+@login_required
+def add_component(request, id, component_id):
+    pc_build = PCBuild.objects.get(id=id, user=request.user)
+    component = Component.objects.get(id=component_id)
+
+    if request.method == 'POST':
+        pc_build.components.add(component)
+
+    return redirect('pc_build_details', id=pc_build.id)
