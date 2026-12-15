@@ -15,5 +15,6 @@ urlpatterns = [
     path("components/create/", views.component_create, name="component_create"),
     path('builds/<int:id>/components/',views.component_select,name='component_select'),
     path('builds/<int:id>/components/<int:component_id>/add/',views.add_component,name='add_component'),
+    path("components/<int:id>/delete/", views.component_delete, name="component_delete"),
     
     ]
