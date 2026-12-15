@@ -72,3 +72,20 @@ def pc_build_delete(request,id):
     pc_build = PCBuild.objects.get(id=id, user =request.user)
     pc_build.delete()
     return redirect('/builds')
+
+@login_required
+def component_create(request):
+
+    if request.method == 'POST':
+        form = ComponentForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('component_list')
+
+    else:
+        form = ComponentForm()
+
+    return render(request, 'component_form.html', {
+        'form': form
+    })
