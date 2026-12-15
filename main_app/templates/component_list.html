@@ -1,0 +1,24 @@
+<form method="GET">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search components..."
+        value="{{ search|default:'' }}"
+    >
+
+    <select name="category">
+        <option value="">All Categories</option>
+        <option value="CPU">CPU</option>
+        <option value="GPU">GPU</option>
+        <option value="RAM">RAM</option>
+        <option value="Motherboard">Motherboard</option>
+        <option value="Storage">Storage</option>
+        <option value="Power Supply">Power Supply</option>
+        <option value="Case">Case</option>
+        <option value="Cooling">Cooling</option>
+    </select>
+
+    <button type="submit">Search</button>
+
+</form>
