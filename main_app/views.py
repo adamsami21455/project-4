@@ -89,3 +89,11 @@ def component_create(request):
     return render(request, 'component_form.html', {
         'form': form
     })
+    
+@login_required
+def component_list(request):
+    components = Component.objects.all()
+
+    return render(request, 'component_list.html', {
+        'components': components
+    })
