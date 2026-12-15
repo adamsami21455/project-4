@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Add New Component</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">Add Component</button>
+</form>
+
+<a href="{% url 'component_list' %}">Back to Components</a>
+
+{% endblock %}
