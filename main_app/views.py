@@ -132,3 +132,13 @@ def add_component(request, id, component_id):
         pc_build.components.add(component)
 
     return redirect('pc_build_details', id=pc_build.id)
+
+@login_required
+def component_delete(request, id):
+    component = Component.objects.get(id=id)
+
+    if request.method == "POST":
+        component.delete()
+        return redirect("component_list")
+
+    return redirect("component_list")
