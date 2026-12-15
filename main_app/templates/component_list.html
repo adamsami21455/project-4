@@ -42,6 +42,11 @@
         <p>Price: {{ component.price }} BD</p>
         <p>Specifications: {{ component.specifications }}</p>
 
+<form method="POST" action="{% url 'component_delete' component.id %}">
+    {% csrf_token %}
+    <button type="submit">Delete Component</button>
+</form>
+
         {% if component.image %}
             <img src="{{ component.image }}" alt="{{ component.name }}" width="150">
         {% endif %}
