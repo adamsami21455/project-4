@@ -9,6 +9,9 @@
 <p>Budget: {{ pc_build.budget }} BD</p>
 
 <h2>Components</h2>
+<a href="{% url 'component_select' pc_build.id %}">
+    Add Component
+</a>
 
 {% for component in pc_build.components.all %}
     <h3>{{ component.name }}</h3>
