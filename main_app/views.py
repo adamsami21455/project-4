@@ -37,65 +37,69 @@ def pc_build_list(request):
     pc_builds = PCBuild.objects.filter(user=request.user)
     return render(request, "pc_build_list.html", {"pc_builds": pc_builds})
 
+
 @login_required
-def pc_build_details(request,id):
+def pc_build_details(request, id):
     pc_build = PCBuild.objects.get(id=id, user=request.user)
-    return render(request, 'pc_build_details.html', {'pc_build': pc_build})
+    return render(request, "pc_build_details.html", {"pc_build": pc_build})
+
 
 @login_required
 def pc_build_create(request):
-    if request.method == 'POST':
+    if request.method == "POST":
         form = PCBuildForm(request.POST)
         if form.is_valid():
             pc_build = form.save(commit=False)
             pc_build.user = request.user
             pc_build.save()
-            return redirect('/builds')
-        
+            return redirect("/builds")
+
     form = PCBuildForm()
-    return render(request, 'pc_build_form.html', {'form':form})
-    
+    return render(request, "pc_build_form.html", {"form": form})
+
+
 @login_required
 def pc_build_update(request, id):
     pc_build = PCBuild.objects.get(id=id, user=request.user)
-    
-    if request.method =='POST':
+
+    if request.method == "POST":
         form = PCBuildForm(request.POST, instance=pc_build)
         if form.is_valid():
             pc_build = form.save()
-            return redirect('/builds')
+            return redirect("/builds")
     form = PCBuildForm(instance=pc_build)
-    return render(request, 'pc_build_form.html',{'form':form})
+    return render(request, "pc_build_form.html", {"form": form})
+
 
 @login_required
-def pc_build_delete(request,id):
-    pc_build = PCBuild.objects.get(id=id, user =request.user)
+def pc_build_delete(request, id):
+    pc_build = PCBuild.objects.get(id=id, user=request.user)
     pc_build.delete()
-    return redirect('/builds')
+    return redirect("/builds")
+
 
 @login_required
 def component_create(request):
 
-    if request.method == 'POST':
+    if request.method == "POST":
         form = ComponentForm(request.POST)
 
         if form.is_valid():
             form.save()
-            return redirect('component_list')
+            return redirect("component_list")
 
     else:
         form = ComponentForm()
 
-    return render(request, 'component_form.html', {
-        'form': form
-    })
-    
+    return render(request, "component_form.html", {"form": form})
+
+
 @login_required
 def component_list(request):
     components = Component.objects.all()
 
-    category = request.GET.get('category')
-    search = request.GET.get('search')
+    category = request.GET.get("category")
+    search = request.GET.get("search")
 
     if category:
         components = components.filter(category=category)
@@ -103,8 +107,18 @@ def component_list(request):
     if search:
         components = components.filter(name__icontains=search)
 
-    return render(request, 'component_list.html', {
-        'components': components,
-        'category': category,
-        'search': search
+    return render(
+        request,
+        "component_list.html",
+        {"components": components, "category": category, "search": search},
+    )
+
+@login_required
+def component_select(request, id):
+    pc_build = PCBuild.objects.get(id=id, user=request.user)
+    components = Component.objects.all()
+
+    return render(request, 'component_select.html', {
+        'pc_build': pc_build,
+        'components': components
     })
