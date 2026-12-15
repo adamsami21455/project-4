@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>My PC Builds</h1>
+
+<a href="/builds/create/">Create New PC Build</a>
+
+{% for build in pc_builds %}
+
+    <h2>{{ build.name }}</h2>
+    <p>{{ build.description }}</p>
+    <p>Purpose: {{ build.purpose }}</p>
+    <p>Budget: {{ build.budget }} BD</p>
+
+    <a href="/builds/{{ build.id }}/">View Details</a>
+    <a href="/builds/{{ build.id }}/edit/">Edit</a>
+    <a href="/builds/{{ build.id }}/delete/">Delete</a>
+
+{% empty %}
+    <p>You haven't created any PC builds yet.</p>
+{% endfor %}
+
+{% endblock %}
