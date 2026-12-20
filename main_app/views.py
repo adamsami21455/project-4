@@ -136,7 +136,6 @@ def component_list(request):
         {"components": components, "category": category, "search": search},
     )
 
-@login_required
 def component_select(request, id):
     pc_build = PCBuild.objects.get(id=id, user=request.user)
 
@@ -194,3 +193,4 @@ def remove_component(request, id, component_id):
         pc_build.components.remove(component)
 
     return redirect('pc_build_details', id=pc_build.id)
+
