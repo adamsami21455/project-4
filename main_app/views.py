@@ -41,8 +41,31 @@ def pc_build_list(request):
 @login_required
 def pc_build_details(request, id):
     pc_build = PCBuild.objects.get(id=id, user=request.user)
-    return render(request, "pc_build_details.html", {"pc_build": pc_build})
 
+    total_price = 0
+
+    for component in pc_build.components.all():
+        total_price += component.price
+
+    remaining_budget = pc_build.budget - total_price
+
+    categories = [
+        'CPU',
+        'GPU',
+        'RAM',
+        'Motherboard',
+        'Storage',
+        'Power Supply',
+        'Case',
+        'Cooling'
+    ]
+
+    return render(request, "pc_build_details.html", {
+        "pc_build": pc_build,
+        "total_price": total_price,
+        "remaining_budget": remaining_budget,
+        "categories": categories
+    })
 
 @login_required
 def pc_build_create(request):
