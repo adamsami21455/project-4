@@ -141,10 +141,17 @@ def add_component(request, id, component_id):
     component = Component.objects.get(id=component_id)
 
     if request.method == 'POST':
+
+        old_components = pc_build.components.filter(
+            category=component.category
+        )
+
+        for old_component in old_components:
+            pc_build.components.remove(old_component)
+
         pc_build.components.add(component)
 
     return redirect('pc_build_details', id=pc_build.id)
-
 @login_required
 def component_delete(request, id):
     component = Component.objects.get(id=id)
