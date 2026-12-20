@@ -116,11 +116,23 @@ def component_list(request):
 @login_required
 def component_select(request, id):
     pc_build = PCBuild.objects.get(id=id, user=request.user)
+
     components = Component.objects.all()
 
-    return render(request, 'component_select.html', {
-        'pc_build': pc_build,
-        'components': components
+    category = request.GET.get("category")
+    search = request.GET.get("search")
+
+    if category:
+        components = components.filter(category=category)
+
+    if search:
+        components = components.filter(name__icontains=search)
+
+    return render(request, "component_select.html", {
+        "pc_build": pc_build,
+        "components": components,
+        "category": category,
+        "search": search
     })
     
 @login_required
@@ -142,3 +154,13 @@ def component_delete(request, id):
         return redirect("component_list")
 
     return redirect("component_list")
+
+@login_required
+def remove_component(request, id, component_id):
+    pc_build = PCBuild.objects.get(id=id, user=request.user)
+    component = Component.objects.get(id=component_id)
+
+    if request.method == 'POST':
+        pc_build.components.remove(component)
+
+    return redirect('pc_build_details', id=pc_build.id)
