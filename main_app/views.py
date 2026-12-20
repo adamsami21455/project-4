@@ -130,7 +130,7 @@ def component_update(request, id):
     else:
         form = ComponentForm(instance=component)
 
-    return render(request, "component_form.html", {"form": form})
+    return render(request, "component_form.html", {"form": form, "edit": True})
 
 
 @login_required
