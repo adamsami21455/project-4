@@ -116,6 +116,22 @@ def component_create(request):
 
     return render(request, "component_form.html", {"form": form})
 
+@login_required
+def component_update(request, id):
+    component = Component.objects.get(id=id)
+
+    if request.method == "POST":
+        form = ComponentForm(request.POST, instance=component)
+
+        if form.is_valid():
+            form.save()
+            return redirect("component_list")
+
+    else:
+        form = ComponentForm(instance=component)
+
+    return render(request, "component_form.html", {"form": form})
+
 
 @login_required
 def component_list(request):
