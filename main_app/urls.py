@@ -13,6 +13,7 @@ urlpatterns = [
     path("builds/<int:id>/delete/", views.pc_build_delete, name="pc_build_delete"),
     path("components/", views.component_list, name="component_list"),
     path("components/create/", views.component_create, name="component_create"),
+    path("components/<int:id>/edit/",views.component_update,name="component_update"),
     path('builds/<int:id>/components/',views.component_select,name='component_select'),
     path('builds/<int:id>/components/<int:component_id>/add/',views.add_component,name='add_component'),
     path("components/<int:id>/delete/", views.component_delete, name="component_delete"),
