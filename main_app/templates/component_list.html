@@ -50,6 +50,8 @@
         {% if component.image %}
             <img src="{{ component.image }}" alt="{{ component.name }}" width="150">
         {% endif %}
+         <a href="{% url 'component_update' component.id %}">Edit Component</a>
+
     </div>
 
     <hr>
