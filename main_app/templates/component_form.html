@@ -2,14 +2,22 @@
 
 {% block content %}
 
-<h1>Add New Component</h1>
+{% if edit %}
+    <h1>Edit Component</h1>
+{% else %}
+    <h1>Add New Component</h1>
+{% endif %}
 
 <form method="POST">
     {% csrf_token %}
 
     {{ form.as_p }}
 
-    <button type="submit">Add Component</button>
+    {% if edit %}
+        <button type="submit">Save Changes</button>
+    {% else %}
+        <button type="submit">Add Component</button>
+    {% endif %}
 </form>
 
 <a href="{% url 'component_list' %}">Back to Components</a>

@@ -7,6 +7,9 @@
 <p>Description: {{ pc_build.description }}</p>
 <p>Purpose: {{ pc_build.purpose }}</p>
 <p>Budget: {{ pc_build.budget }} BD</p>
+{% if component.image %}
+    <img src="{{ component.image }}" alt="{{ component.name }}" width="150">
+{% endif %}
 
 <hr>
 
