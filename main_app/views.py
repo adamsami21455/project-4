@@ -59,6 +59,7 @@ def pc_build_details(request, id):
         'Case',
         'Cooling'
     ]
+    selected_count = pc_build.components.count()
 
     return render(request, "pc_build_details.html", {
         "pc_build": pc_build,

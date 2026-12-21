@@ -15,6 +15,8 @@
 
 <h2>Choose Your Parts</h2>
 
+<p>{{ selected_count }} / 8 Components Selected</p>
+
 {% for category in categories %}
 
     <h3>{{ category }}</h3>
@@ -47,12 +49,17 @@
 <h2>Build Summary</h2>
 
 <p>Total Price: {{ total_price }} BD</p>
+
+<p>Budget: {{ pc_build.budget }} BD</p>
+
 <p>Remaining Budget: {{ remaining_budget }} BD</p>
 
 {% if remaining_budget < 0 %}
-    <p>Your build is over budget!</p>
+    <h3>Your build is over budget!</h3>
+{% elif remaining_budget == 0 %}
+    <h3>Your build is exactly within budget!</h3>
 {% else %}
-    <p>Your build is within budget!</p>
+    <h3>Your build is within budget!</h3>
 {% endif %}
 
 <hr>
