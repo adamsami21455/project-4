@@ -13,9 +13,16 @@
 
 <hr>
 
-<h2>Choose Your Parts</h2>
+<div class="parts-header">
+    <div>
+        <h2>Choose Your Parts</h2>
+        <p>Select components for your PC build.</p>
+    </div>
 
-<p>{{ selected_count }} / 8 Components Selected</p>
+    <div class="parts-count">
+        <span>{{ selected_count }}</span> / 8 Components Selected
+    </div>
+</div>
 
 {% for category in categories %}
 

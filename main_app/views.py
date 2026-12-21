@@ -65,7 +65,8 @@ def pc_build_details(request, id):
         "pc_build": pc_build,
         "total_price": total_price,
         "remaining_budget": remaining_budget,
-        "categories": categories
+        "categories": categories,
+        "selected_count": selected_count
     })
 
 @login_required
