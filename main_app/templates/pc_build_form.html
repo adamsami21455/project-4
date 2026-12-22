@@ -2,16 +2,18 @@
 
 {% block content %}
 
-<h1>PC Build Form</h1>
+<section class="pc-form-page">
 
-<form method="POST">
-    {% csrf_token %}
+    <h1>PC Build Form</h1>
 
-    {{ form.as_p }}
+    <form method="POST">
+        {% csrf_token %}
 
-    <button type="submit">Save PC Build</button>
-</form>
+        {{ form.as_p }}
 
-<a href="/builds/">Back to My Builds</a>
+        <button type="submit">Save Build</button>
+    </form>
+
+</section>
 
 {% endblock %}

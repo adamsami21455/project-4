@@ -104,7 +104,7 @@ def pc_build_delete(request, id):
     return redirect("/builds")
 
 
-
+@user_passes_test(lambda user: user.is_staff)
 @user_passes_test(lambda user: user.is_staff)
 def component_create(request):
     if request.method == "POST":
@@ -119,6 +119,7 @@ def component_create(request):
 
     return render(request, "component_form.html", {"form": form})
 
+@user_passes_test(lambda user: user.is_staff)
 @login_required
 def component_update(request, id):
     component = Component.objects.get(id=id)
@@ -134,7 +135,6 @@ def component_update(request, id):
         form = ComponentForm(instance=component)
 
     return render(request, "component_form.html", {"form": form, "edit": True})
-
 
 @login_required
 def component_list(request):
@@ -193,6 +193,8 @@ def add_component(request, id, component_id):
         pc_build.components.add(component)
 
     return redirect('pc_build_details', id=pc_build.id)
+
+@user_passes_test(lambda user: user.is_staff)
 @login_required
 def component_delete(request, id):
     component = Component.objects.get(id=id)

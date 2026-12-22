@@ -2,23 +2,71 @@
 
 {% block content %}
 
-<h1>My PC Builds</h1>
+<section class="builds-page">
 
-<a href="/builds/create/">Create New PC Build</a>
+    <div class="builds-header">
+        <div>
+            <h1>My PC Builds</h1>
+            <p>Your custom PC configurations, all in one place.</p>
+        </div>
 
-{% for build in pc_builds %}
+        <a href="{% url 'pc_build_create' %}" class="btn">
+            + Create New Build
+        </a>
+    </div>
 
-    <h2>{{ build.name }}</h2>
-    <p>{{ build.description }}</p>
-    <p>Purpose: {{ build.purpose }}</p>
-    <p>Budget: {{ build.budget }} BD</p>
+    <div class="builds-grid">
 
-    <a href="/builds/{{ build.id }}/">View Details</a>
-    <a href="/builds/{{ build.id }}/edit/">Edit</a>
-    <a href="/builds/{{ build.id }}/delete/">Delete</a>
+        {% for build in pc_builds %}
 
-{% empty %}
-    <p>You haven't created any PC builds yet.</p>
-{% endfor %}
+            <div class="build-card">
+
+                <div class="build-card-top">
+                    <div class="build-icon">PC</div>
+                    <span class="build-purpose">{{ build.purpose }}</span>
+                </div>
+
+                <h2>{{ build.name }}</h2>
+
+                <p class="build-description">
+                    {{ build.description|default:"No description provided." }}
+                </p>
+
+                <div class="build-budget">
+                    <span>Build Budget</span>
+                    <strong>{{ build.budget }} BD</strong>
+                </div>
+
+                <div class="build-actions">
+                    <a href="{% url 'pc_build_details' build.id %}" class="view-btn">
+                        View Build
+                    </a>
+
+                    <a href="{% url 'pc_build_update' build.id %}" class="edit-btn">
+                        Edit
+                    </a>
+
+                    <a href="{% url 'pc_build_delete' build.id %}" class="delete-btn">
+                        Delete
+                    </a>
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-builds">
+                <h2>No builds yet</h2>
+                <p>Start creating your first custom PC configuration.</p>
+                <a href="{% url 'pc_build_create' %}" class="btn">
+                    Create Your First Build
+                </a>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
 
 {% endblock %}

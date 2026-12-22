@@ -15,8 +15,9 @@
                 <a href="/dashboard">Dashboard</a>
                 <a href="/builds">PC Builds</a>
                 <a href="/builds/create">Create Build</a>
-                <a href="{% url 'component_list' %}">Components</a>
+                
             {% if user.is_staff %}
+            <a href="{% url 'component_list' %}">Components</a>
             <a href="{% url 'component_create' %}">Add Component</a>
             {% endif %}
 

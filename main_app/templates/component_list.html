@@ -1,67 +1,112 @@
-
 {% extends 'base.html' %}
 
 {% block content %}
 
-<h1>Component Catalog</h1>
+<section class="builds-page">
 
-<form method="GET">
+    <div class="builds-header">
+        <div>
+            <h1>Component Catalog</h1>
+            <p>Manage the available PC components.</p>
+        </div>
 
-    <input
-        type="text"
-        name="search"
-        placeholder="Search components..."
-        value="{{ search|default:'' }}"
-    >
-
-    <select name="category">
-        <option value="">All Categories</option>
-        <option value="CPU">CPU</option>
-        <option value="GPU">GPU</option>
-        <option value="RAM">RAM</option>
-        <option value="Motherboard">Motherboard</option>
-        <option value="Storage">Storage</option>
-        <option value="Power Supply">Power Supply</option>
-        <option value="Case">Case</option>
-        <option value="Cooling">Cooling</option>
-    </select>
-
-    <button type="submit">Search</button>
-
-</form>
-
-<hr>
-
-{% for component in components %}
-
-    <div>
-        <h2>{{ component.name }}</h2>
-
-        <p>Category: {{ component.get_category_display }}</p>
-        <p>Brand: {{ component.brand }}</p>
-        <p>Price: {{ component.price }} BD</p>
-        <p>Specifications: {{ component.specifications }}</p>
-
-<form method="POST" action="{% url 'component_delete' component.id %}">
-    {% csrf_token %}
-    <button type="submit">Delete Component</button>
-</form>
-
-        {% if component.image %}
-            <img src="{{ component.image }}" alt="{{ component.name }}" width="150">
+        {% if user.is_staff %}
+            <a href="{% url 'component_create' %}" class="btn">
+                + Add Component
+            </a>
         {% endif %}
-         <a href="{% url 'component_update' component.id %}">Edit Component</a>
+    </div>
+
+    <form method="GET">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search components..."
+            value="{{ search|default:'' }}"
+        >
+
+        <select name="category">
+            <option value="">All Categories</option>
+            <option value="CPU">CPU</option>
+            <option value="GPU">GPU</option>
+            <option value="RAM">RAM</option>
+            <option value="Motherboard">Motherboard</option>
+            <option value="Storage">Storage</option>
+            <option value="Power Supply">Power Supply</option>
+            <option value="Case">Case</option>
+            <option value="Cooling">Cooling</option>
+        </select>
+
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="builds-grid">
+
+        {% for component in components %}
+
+            <div class="build-card">
+
+                {% if component.image %}
+                    <div class="component-image">
+                        <img
+                            src="{{ component.image }}"
+                            alt="{{ component.name }}"
+                        >
+                    </div>
+                {% endif %}
+
+                <h2>{{ component.name }}</h2>
+
+                <p>Category: {{ component.get_category_display }}</p>
+
+                <p>Brand: {{ component.brand }}</p>
+
+                <p>Price: {{ component.price }} BD</p>
+
+                <p class="component-specifications">
+                    Specifications: {{ component.specifications }}
+                </p>
+
+                {% if user.is_staff %}
+
+                    <div class="component-admin-actions">
+
+                        <a
+                            href="{% url 'component_update' component.id %}"
+                            class="component-edit-btn"
+                        >
+                            Edit Component
+                        </a>
+
+                        <form
+                            method="POST"
+                            action="{% url 'component_delete' component.id %}"
+                        >
+                            {% csrf_token %}
+
+                            <button
+                                type="submit"
+                                class="component-delete-btn"
+                            >
+                                Delete Component
+                            </button>
+                        </form>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        {% empty %}
+
+            <p>No components available yet.</p>
+
+        {% endfor %}
 
     </div>
 
-    <hr>
-
-{% empty %}
-
-    <p>No components available yet.</p>
-
-{% endfor %}
-
-<a href="{% url 'component_create' %}">Add Component</a>
+</section>
 
 {% endblock %}
+```
