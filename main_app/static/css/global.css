@@ -211,3 +211,45 @@ main hr {
         transition-duration: 0.01ms !important;
     }
 }
+
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    max-width: 850px;
+    margin: 50px auto;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #9ca3af;
+    margin-bottom: 35px;
+}
+
+.btn {
+    display: inline-block;
+    background: #6366f1;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin: 5px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #4f46e5;
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background: #374151;
+}
+
+.secondary-btn:hover {
+    background: #4b5563;
+}
