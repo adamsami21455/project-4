@@ -9,14 +9,26 @@ Users can create their own PC builds, set a budget, browse available computer co
 Administrators can manage the component catalog by adding new PC components.
 
 ## Screenshots
-# Homepage
-![alt text](image.png)
+### Homepage
+![alt text](image-4.png)
 
-# Dashboard
-![alt text](image-1.png)
+### Dashboard
+![alt text](image-3.png)
 
-#
+### PC Builds List
+![alt text](image-2.png)
 
+### PC Builds Form
+![alt text](image-5.png)
+
+### Component Catalog (User View)
+![alt text](image-8.png)
+
+### Components Catalog (Admin View)
+![alt text](image-6.png)
+
+### Add Comoponent Form (Admin)
+![alt text](image-7.png)
 
 ## Technologies Used
 
