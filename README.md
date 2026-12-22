@@ -100,8 +100,6 @@ Create a `.env` file in the root directory:
 DB_NAME=your-database-name
 DB_USER=your-database-user
 DB_PASSWORD=your-database-password
-DB_HOST=localhost
-DB_PORT=5432
 ```
 
 Make sure these variable names match your Django settings.
@@ -113,13 +111,7 @@ python manage.py makemigrations
 python manage.py migrate
 ```
 
-### 6. Create an administrator account
-
-```bash
-python manage.py createsuperuser
-```
-
-### 7. Start the development server
+### 6. Start the development server
 
 ```bash
 python manage.py runserver
