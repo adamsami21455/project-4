@@ -2,6 +2,7 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.shortcuts import redirect, render
+from django.contrib.auth.decorators import login_required, user_passes_test
 
 from .models import PCBuild, Component
 from .forms import PCBuildForm, ComponentForm
@@ -103,9 +104,9 @@ def pc_build_delete(request, id):
     return redirect("/builds")
 
 
-@login_required
-def component_create(request):
 
+@user_passes_test(lambda user: user.is_staff)
+def component_create(request):
     if request.method == "POST":
         form = ComponentForm(request.POST)
 
