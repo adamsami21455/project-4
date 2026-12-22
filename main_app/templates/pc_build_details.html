@@ -36,6 +36,10 @@
             <p>Brand: {{ component.brand }}</p>
             <p>Price: {{ component.price }} BD</p>
 
+            {% if component.image %}
+            <img src="{{ component.image }}" alt="{{ component.name }}" width="150">
+            {% endif %}
+
             <form method="POST" action="{% url 'remove_component' pc_build.id component.id %}">
                 {% csrf_token %}
                 <button type="submit">Remove</button>
